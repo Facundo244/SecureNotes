@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SecureNotes</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+</head>
+<body>
+    <main class="container">
+        <header>
+            <span class="badge">DevSecOps Lab</span>
+            <h1>SecureNotes</h1>
+            <p>Aplicación de notas de tres capas.</p>
+        </header>
+
+        <section class="panel">
+            <h2>Nueva nota</h2>
+            <form id="note-form">
+                <label for="note">Contenido</label>
+                <textarea
+                    id="note"
+                    maxlength="500"
+                    placeholder="Escribí una nota..."
+                    required
+                ></textarea>
+                <button type="submit">Guardar nota</button>
+            </form>
+            <p id="status" role="status"></p>
+        </section>
+
+        <section class="panel">
+            <h2>Mis notas</h2>
+            <ul id="notes"></ul>
+        </section>
+
+        <footer>
+            Ekoparty Hackademy | Docker & Kubernetes Security
+        </footer>
+    </main>
+</body>
+</html>

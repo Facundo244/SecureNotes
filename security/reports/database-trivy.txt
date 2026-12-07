@@ -1,0 +1,11 @@
+
+Report Summary
+
+┌──────────────────────────────────────┬────────┬─────────────────┐
+│                Target                │  Type  │ Vulnerabilities │
+├──────────────────────────────────────┼────────┼─────────────────┤
+│ /images/database.tar (alpine 3.23.8) │ alpine │        0        │
+└──────────────────────────────────────┴────────┴─────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)

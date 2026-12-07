@@ -1,0 +1,25 @@
+# Secrets and credentials
+/secrets/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+kubeconfig
+kubeconfig.yaml
+
+# Temporary files
+*.log
+*.tmp
+*.swp
+*.tar
+
+# IDE
+.vscode/
+.idea/
+
+# Local binaries and caches
+bin/
+.cache/

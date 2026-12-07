@@ -1,0 +1,7 @@
+*
+!Dockerfile
+!go.mod
+!*.go
+!index.html
+!app.js
+!style.css

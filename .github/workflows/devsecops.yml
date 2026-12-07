@@ -1,0 +1,135 @@
+
+name: SecureNotes DevSecOps
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  GITLEAKS_IMAGE: ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+  HADOLINT_IMAGE: ghcr.io/hadolint/hadolint@sha256:e34c5043282e5d76212d5aff8e0cf002fb9348d6ccf19bd487b4a4675a16ff6d
+  KUBELINTER_IMAGE: stackrox/kube-linter@sha256:f2bfce7879206d32f69ab6572c376f916643f54ca291ac38cf7d01ef591ff3f9
+  TRIVY_IMAGE: aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
+
+jobs:
+  security-checks:
+    name: Security Checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Prepare directories
+        run: |
+          mkdir -p "$RUNNER_TEMP/reports"
+          mkdir -p "$RUNNER_TEMP/images"
+          mkdir -p "$RUNNER_TEMP/trivy-cache"
+
+      - name: Gitleaks - Secret scanning
+        run: |
+          docker run --rm \
+            --user "$(id -u):$(id -g)" \
+            --network none \
+            --cap-drop ALL \
+            --security-opt no-new-privileges:true \
+            -v "$GITHUB_WORKSPACE:/repo:ro" \
+            "$GITLEAKS_IMAGE" \
+            git /repo \
+            --log-opts="--all" \
+            --redact \
+            --exit-code 1
+
+      - name: Hadolint - Dockerfile scanning
+        run: |
+          for service in frontend api database; do
+            echo "Scanning Dockerfile: $service"
+
+            docker run --rm -i \
+              --network none \
+              --cap-drop ALL \
+              "$HADOLINT_IMAGE" \
+              < "$service/Dockerfile"
+          done
+
+      - name: Render Kubernetes manifests
+        run: |
+          kubectl kustomize kubernetes/ \
+            > "$RUNNER_TEMP/manifests.yaml"
+
+      - name: Kube-linter - Kubernetes scanning
+        run: |
+          docker run --rm \
+            --network none \
+            --cap-drop ALL \
+            -v "$RUNNER_TEMP/manifests.yaml:/manifests.yaml:ro" \
+            "$KUBELINTER_IMAGE" \
+            lint /manifests.yaml
+
+      - name: Build Docker images
+        run: |
+          for service in frontend api database; do
+            echo "Building image: $service"
+
+            docker build \
+              --tag "securenotes/$service:ci" \
+              "./$service"
+
+            docker save \
+              --output "$RUNNER_TEMP/images/$service.tar" \
+              "securenotes/$service:ci"
+          done
+
+      - name: Trivy - Vulnerability security gate
+        run: |
+          status=0
+
+          for service in frontend api database; do
+            echo "Scanning image: $service"
+
+            if docker run --rm \
+              --user "$(id -u):$(id -g)" \
+              --cap-drop ALL \
+              --security-opt no-new-privileges:true \
+              -e HOME=/tmp \
+              -v "$RUNNER_TEMP/trivy-cache:/cache" \
+              -v "$RUNNER_TEMP/images:/images:ro" \
+              -v "$RUNNER_TEMP/reports:/reports" \
+              "$TRIVY_IMAGE" image \
+              --cache-dir /cache \
+              --scanners vuln \
+              --severity HIGH,CRITICAL \
+              --exit-code 1 \
+              --format json \
+              --output "/reports/$service-trivy.json" \
+              --input "/images/$service.tar"
+            then
+              echo "PASS: $service"
+            else
+              echo "::error::Security gate failed for $service"
+              status=1
+            fi
+          done
+
+          exit "$status"
+
+      - name: Upload security reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: securenotes-security-reports
+          path: ${{ runner.temp }}/reports/
+          retention-days: 30
+          if-no-files-found: warn
+
+      - name: Security gate passed
+        run: |
+          echo "All mandatory security checks passed."

@@ -1,0 +1,134 @@
+name: securenotes
+
+services:
+  frontend:
+    image: securenotes/frontend:0.1.0
+    build:
+      context: ./frontend
+
+    user: "10001:10001"
+    read_only: true
+    privileged: false
+
+    cap_drop:
+      - ALL
+
+    security_opt:
+      - no-new-privileges:true
+
+    environment:
+      API_URL: http://api:8080
+
+    ports:
+      - "127.0.0.1:8080:8080"
+
+    networks:
+      - edge_network
+      - app_network
+
+    depends_on:
+      api:
+        condition: service_started
+
+    mem_limit: 128m
+    cpus: 0.5
+    pids_limit: 100
+
+    restart: unless-stopped
+
+  api:
+    image: securenotes/api:0.1.0
+    build:
+      context: ./api
+
+    user: "10001:10001"
+    read_only: true
+    privileged: false
+
+    cap_drop:
+      - ALL
+
+    security_opt:
+      - no-new-privileges:true
+
+    environment:
+      REDIS_ADDR: database:6379
+      REDIS_PASSWORD_FILE: /run/secrets/redis_password
+
+    secrets:
+      - redis_password
+
+    networks:
+      - app_network
+      - db_network
+
+    depends_on:
+      database:
+        condition: service_healthy
+
+    mem_limit: 128m
+    cpus: 0.5
+    pids_limit: 100
+
+    restart: unless-stopped
+
+  database:
+    image: securenotes/database:0.1.0
+    build:
+      context: ./database
+
+    user: "10001:10001"
+    read_only: true
+    privileged: false
+
+    cap_drop:
+      - ALL
+
+    security_opt:
+      - no-new-privileges:true
+
+    secrets:
+      - redis_acl
+
+    volumes:
+      - redis_data:/data
+
+    networks:
+      - db_network
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - "redis-cli PING | grep -Fxq 'NOAUTH Authentication required.'"
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
+    mem_limit: 256m
+    cpus: 0.5
+    pids_limit: 100
+
+    restart: unless-stopped
+
+networks:
+  edge_network:
+    driver: bridge
+
+  app_network:
+    driver: bridge
+    internal: true
+
+  db_network:
+    driver: bridge
+    internal: true
+
+volumes:
+  redis_data:
+
+secrets:
+  redis_password:
+    file: ./secrets/redis_password
+
+  redis_acl:
+    file: ./secrets/redis_acl
