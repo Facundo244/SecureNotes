@@ -23,7 +23,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -123,13 +123,88 @@ jobs:
 
       - name: Upload security reports
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: securenotes-security-reports
           path: ${{ runner.temp }}/reports/
           retention-days: 30
           if-no-files-found: warn
 
+
       - name: Security gate passed
         run: |
           echo "All mandatory security checks passed."
+
+      - name: Upload approved images
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: approved-images
+          path: ${{ runner.temp }}/images/*.tar
+          retention-days: 1
+          if-no-files-found: error
+
+  publish-images:
+    name: Publish approved images
+    needs: security-checks
+
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Download approved images
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          name: approved-images
+          path: ${{ runner.temp }}/images
+
+      - name: Authenticate to GHCR
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io \
+            --username "$GITHUB_ACTOR" \
+            --password-stdin
+
+      - name: Publish Docker images
+        run: |
+          mkdir -p "$RUNNER_TEMP/published"
+
+          for service in frontend api database; do
+            docker load \
+              --input "$RUNNER_TEMP/images/$service.tar"
+
+            image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/securenotes-$service"
+
+            docker tag "securenotes/$service:ci" "$image:0.1.0"
+            docker tag "securenotes/$service:ci" "$image:sha-$GITHUB_SHA"
+
+            docker push "$image:0.1.0"
+            docker push "$image:sha-$GITHUB_SHA"
+
+            docker image inspect \
+              --format '{{range .RepoDigests}}{{println .}}{{end}}' \
+              "$image:sha-$GITHUB_SHA" \
+              | grep -F "$image@" \
+              >> "$RUNNER_TEMP/published/image-digests.txt"
+          done
+
+          cat "$RUNNER_TEMP/published/image-digests.txt"
+
+      - name: Upload image references
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: published-image-digests
+          path: ${{ runner.temp }}/published/
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Logout from GHCR
+        if: always()
+        run: docker logout ghcr.io
