@@ -6,7 +6,7 @@ LABEL org.opencontainers.image.description="Hardened Redis database"
 USER root
 
 # Mitigacion CVE-2026-140044 cuando se scaneo con trivy
-RUN apk upgrade --no-cache busybox busybox-binsh ssl_client
+#RUN apk upgrade --no-cache busybox busybox-binsh ssl_client
 
 COPY --chown=0:0 --chmod=0444 redis.conf /etc/securenotes-redis.conf
 
