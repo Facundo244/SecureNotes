@@ -67,7 +67,7 @@ spec:
 
       containers:
         - name: redis
-          image: securenotes/database:0.1.0
+          image: ghcr.io/facundo244/securenotes-database@sha256:2ca55d7e61913c434b267195cb08b09f4f320e1d7dc6e21824871f2eb6b415bf
           imagePullPolicy: IfNotPresent
 
           ports:

@@ -60,7 +60,7 @@ spec:
 
       containers:
         - name: api
-          image: securenotes/api:0.1.0
+          image: ghcr.io/facundo244/securenotes-api@sha256:86521fd92b10c8de87832a16a51cb4cb3101856fad6c4bef6b55a41402759371
           imagePullPolicy: IfNotPresent
 
           ports:

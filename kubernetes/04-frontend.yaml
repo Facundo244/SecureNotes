@@ -59,7 +59,7 @@ spec:
 
       containers:
         - name: frontend
-          image: securenotes/frontend:0.1.0
+          image: ghcr.io/facundo244/securenotes-frontend@sha256:7376a5a994c16e580fe14c8912aabe794925815e6de2df79eb3b82690d3c5ae3
           imagePullPolicy: IfNotPresent
 
           ports:
