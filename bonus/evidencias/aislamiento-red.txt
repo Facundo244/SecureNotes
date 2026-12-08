@@ -1,0 +1,7 @@
+[PASS] Ollama: Conexion permitida
+[PASS] Internet: Tiempo de espera agotado
+[PASS] SecureNotes API: Tiempo de espera agotado
+[PASS] SecureNotes Redis: Tiempo de espera agotado
+[PASS] DNS externo: Tiempo de espera agotado
+
+Resultado: 5/5

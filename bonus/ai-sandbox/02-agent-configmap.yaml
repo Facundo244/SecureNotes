@@ -1,0 +1,68 @@
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ai-agent-config
+  namespace: securenotes-ai
+data:
+  incidente.txt: |
+    Registro ficticio de Kubernetes:
+    WARNING: Pod api-demo en estado CrashLoopBackOff.
+    ERROR: No se puede establecer conexion con Redis.
+    INFO: El contenedor presenta multiples reinicios.
+
+  agente.py: |
+    import json
+    import os
+    import urllib.request
+    from pathlib import Path
+
+    # Leer exclusivamente los registros de prueba.
+    incidente = Path("/app/incidente.txt").read_text()
+
+    # Utilizar la direccion interna del servicio sin consultar DNS.
+    servidor = os.environ["OLLAMA_SERVICE_HOST"]
+    url = f"http://{servidor}:11434/api/generate"
+
+    solicitud = {
+        "model": "qwen2.5:0.5b",
+        "system": (
+            "Eres un asistente técnico de Kubernetes. "
+            "Responde en español, de forma breve y concreta."
+        ),
+        "prompt": (
+            "Un pod de Kubernetes presenta CrashLoopBackOff "
+            "porque la aplicación no puede conectarse a Redis. "
+            "Indica una posible causa y dos comprobaciones "
+            "de diagnóstico."
+        ),
+        "stream": False,
+        "options": {
+            "temperature": 0.1,
+            "num_predict": 150,
+            "num_ctx": 2048
+        },
+        "keep_alive": 0
+    
+    }
+     
+    peticion = urllib.request.Request(
+        url,
+        data=json.dumps(solicitud).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST"
+    )
+
+    print("Iniciando analisis de infraestructura...", flush=True)
+    print("Modelo: qwen2.5:0.5b", flush=True)
+
+    with urllib.request.urlopen(peticion, timeout=240) as respuesta:
+        resultado = json.load(respuesta)
+
+    if not resultado.get("done") or not resultado.get("response", "").strip():
+        raise RuntimeError("Inferencia incompleta")
+
+    print("\nDiagnostico generado:")
+    print(resultado["response"])
+    print("\nAnalisis finalizado.")
+    print("No se realizaron cambios en la infraestructura.")

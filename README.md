@@ -443,6 +443,24 @@ como de forma independiente desde el laboratorio local.
 - No destinado a exposición pública en producción.
 
 
+## Bonus — Sandbox seguro de agente de IA
+
+Se implementó un entorno independiente de inteligencia artificial
+sobre Kubernetes utilizando Ollama, Qwen 2.5 0.5B y Python.
+
+El agente funciona mediante inferencia local, sin privilegios,
+sin acceso al socket de Docker, sin token de Service Account
+y con restricciones de egreso mediante NetworkPolicies.
+
+Se realizaron 15 comprobaciones exitosas de seguridad,
+conectividad y aislamiento.
+
+- [Documentación e instalación](bonus/ai-sandbox/README.md).
+- [Manifiestos de Kubernetes](bonus/ai-sandbox/).
+- [Evidencias de seguridad](bonus/evidencias/).
+
+
+
 ## Autor
 
 Facundo Joel Morcillo

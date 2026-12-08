@@ -1,0 +1,12 @@
+namespace/securenotes-ai-control created
+namespace/securenotes-ai-control labeled
+pod/control-origen created
+pod/control-destino created
+pod/control-destino condition met
+pod/control-origen condition met
+Prueba de conectividad de referencia
+[PASS] Destino accesible desde namespace de control
+Prueba de aislamiento del agente
+[PASS] Destino bloqueado desde el agente
+Prueba de control finalizada correctamente
+namespace "securenotes-ai-control" deleted

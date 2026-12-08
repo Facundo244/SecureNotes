@@ -657,6 +657,59 @@ sus digests en los manifiestos de despliegue.
 - [Informe PDF de seguridad](SecureNotes_Evidencias_de_seguridad.pdf)
 - [Documentación del proyecto](../README.md)
 
+
+## Registro 13 - Sandbox seguro de agente de IA
+
+### Prompt resumido
+
+Implementar un entorno aislado para ejecutar un agente
+de inteligencia artificial en Kubernetes, sin privilegios,
+sin acceso al socket de Docker y con restricciones de egreso.
+
+### Respuesta de la IA
+
+- Utilizar Ollama como servidor de inferencia local.
+- Ejecutar el modelo Qwen 2.5 0.5B.
+- Implementar el agente mediante Python.
+- Aplicar Pod Security Restricted.
+- Ejecutar los contenedores como usuario non-root.
+- Restringir las conexiones mediante NetworkPolicies.
+- Realizar pruebas de seguridad y aislamiento.
+
+### Decisión humana
+
+Modificar la propuesta inicial y conservar los controles
+de seguridad establecidos.
+
+Durante la primera inferencia, el modelo interpretó
+incorrectamente el prompt y rechazó analizar el incidente.
+
+Se simplificaron las instrucciones y se ejecutó nuevamente
+el agente, obteniendo un diagnóstico coherente sin modificar
+los permisos ni las restricciones de red.
+
+### Validación
+
+| Control | Resultado |
+|---|---|
+| Inferencia local | Correcta |
+| Seguridad del contenedor | 8/8 PASS |
+| Conectividad y aislamiento | 5/5 PASS |
+| Prueba de control de red | 2/2 PASS |
+| Pod Security Restricted | Correcto |
+| Validación de manifiestos | Correcta |
+| Reinstalación sobre entorno existente | Correcta |
+
+### Evidencias
+
+- [Documentación del sandbox](../bonus/ai-sandbox/README.md).
+- [Inferencia inicial](../bonus/evidencias/inferencia-inicial.txt).
+- [Inferencia corregida](../bonus/evidencias/inferencia.txt).
+- [Seguridad del agente](../bonus/evidencias/seguridad-agente.txt).
+- [Aislamiento de red](../bonus/evidencias/aislamiento-red.txt).
+- [Prueba de control](../bonus/evidencias/control-red.txt).
+
+
 ## Conclusiones sobre el uso de inteligencia artificial
 
 La inteligencia artificial fue utilizada como herramienta

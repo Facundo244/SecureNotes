@@ -1,0 +1,10 @@
+[PASS] Usuario non-root
+[PASS] Grupo no privilegiado
+[PASS] Sin escalamiento de privilegios
+[PASS] Sin capabilities efectivas
+[PASS] Seccomp activo
+[PASS] Filesystem raiz de solo lectura
+[PASS] Sin socket Docker
+[PASS] Sin token de Service Account
+
+Resultado: 8/8

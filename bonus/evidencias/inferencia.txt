@@ -1,0 +1,11 @@
+Iniciando analisis de infraestructura...
+Modelo: qwen2.5:0.5b
+
+Diagnostico generado:
+Una posible causa es que el servicio de Redis no está disponible o no está configurado correctamente. Aquí hay dos comprobaciones de diagnóstico:
+
+1. Verifica que el servicio de Redis esté activo y disponible.
+2. Verifica que el puerto 6379 del Redis esté configurado correctamente en el servicio de Kubernetes.
+
+Analisis finalizado.
+No se realizaron cambios en la infraestructura.
