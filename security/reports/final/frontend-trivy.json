@@ -1,0 +1,135 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.77.0"
+  },
+  "ReportID": "01a25331-c2fb-7d87-815f-ddf1b1185274",
+  "CreatedAt": "2026-12-08T01:08:19.835888477Z",
+  "ArtifactID": "sha256:61d637d51bb0a2f5212d4a3dcbcb55b1a6e69d1a9b0b5730bde58316dbf89200",
+  "ArtifactName": "ghcr.io/facundo244/securenotes-frontend@sha256:7376a5a994c16e580fe14c8912aabe794925815e6de2df79eb3b82690d3c5ae3",
+  "ArtifactType": "container_image",
+  "Metadata": {
+    "Size": 9576960,
+    "ImageID": "sha256:b645d227ccf0d4e2384e47c5954dca6c319433b8fecaf41c1facf82b4905a305",
+    "DiffIDs": [
+      "sha256:3334f4590a6249d50c4ea063f5442bad57f1c89257cff94dea6e1ec6afe84bfd"
+    ],
+    "RepoDigests": [
+      "ghcr.io/facundo244/securenotes-frontend@sha256:7376a5a994c16e580fe14c8912aabe794925815e6de2df79eb3b82690d3c5ae3"
+    ],
+    "Reference": "ghcr.io/facundo244/securenotes-frontend@sha256:7376a5a994c16e580fe14c8912aabe794925815e6de2df79eb3b82690d3c5ae3",
+    "ImageConfig": {
+      "architecture": "amd64",
+      "created": "2026-12-07T23:07:46.953728193Z",
+      "history": [
+        {
+          "created": "2026-12-07T23:07:46.953728193Z",
+          "created_by": "LABEL org.opencontainers.image.title=SecureNotes Frontend",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-07T23:07:46.953728193Z",
+          "created_by": "LABEL org.opencontainers.image.description=Hardened SecureNotes frontend",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-07T23:07:46.953728193Z",
+          "created_by": "COPY /frontend /frontend # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-07T23:07:46.953728193Z",
+          "created_by": "USER 10001:10001",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-07T23:07:46.953728193Z",
+          "created_by": "EXPOSE map[8080/tcp:{}]",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-07T23:07:46.953728193Z",
+          "created_by": "ENTRYPOINT [\"/frontend\"]",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        }
+      ],
+      "os": "linux",
+      "rootfs": {
+        "type": "layers",
+        "diff_ids": [
+          "sha256:3334f4590a6249d50c4ea063f5442bad57f1c89257cff94dea6e1ec6afe84bfd"
+        ]
+      },
+      "config": {
+        "Entrypoint": [
+          "/frontend"
+        ],
+        "Env": [
+          "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+        ],
+        "Labels": {
+          "org.opencontainers.image.description": "Hardened SecureNotes frontend",
+          "org.opencontainers.image.title": "SecureNotes Frontend"
+        },
+        "User": "10001:10001",
+        "WorkingDir": "/",
+        "ExposedPorts": {
+          "8080/tcp": {}
+        }
+      }
+    },
+    "Layers": [
+      {
+        "Size": 9576960,
+        "Digest": "sha256:2e2d64d629c4459e010578c6650c77b5d067b3a7e0980a01c69efecac6d1df53",
+        "DiffID": "sha256:3334f4590a6249d50c4ea063f5442bad57f1c89257cff94dea6e1ec6afe84bfd"
+      }
+    ]
+  },
+  "Results": [
+    {
+      "Target": "frontend",
+      "Class": "lang-pkgs",
+      "Type": "gobinary",
+      "Packages": [
+        {
+          "ID": "securenotes/frontend",
+          "Name": "securenotes/frontend",
+          "Identifier": {
+            "PURL": "pkg:golang/securenotes/frontend",
+            "UID": "5b7abe19c1705582"
+          },
+          "Relationship": "root",
+          "DependsOn": [
+            "stdlib@v1.27.4"
+          ],
+          "Layer": {
+            "Digest": "sha256:2e2d64d629c4459e010578c6650c77b5d067b3a7e0980a01c69efecac6d1df53",
+            "DiffID": "sha256:3334f4590a6249d50c4ea063f5442bad57f1c89257cff94dea6e1ec6afe84bfd"
+          },
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "stdlib@v1.27.4",
+          "Name": "stdlib",
+          "Identifier": {
+            "PURL": "pkg:golang/stdlib@v1.27.4",
+            "UID": "10c2191cb10cf51c"
+          },
+          "Version": "v1.27.4",
+          "Relationship": "direct",
+          "Layer": {
+            "Digest": "sha256:2e2d64d629c4459e010578c6650c77b5d067b3a7e0980a01c69efecac6d1df53",
+            "DiffID": "sha256:3334f4590a6249d50c4ea063f5442bad57f1c89257cff94dea6e1ec6afe84bfd"
+          },
+          "AnalyzedBy": "gobinary"
+        }
+      ]
+    }
+  ]
+}

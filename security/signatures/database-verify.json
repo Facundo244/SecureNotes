@@ -1,0 +1,2 @@
+
+[{"critical":{"identity":{"docker-reference":"ghcr.io/facundo244/securenotes-database@sha256:2ca55d7e61913c434b267195cb08b09f4f320e1d7dc6e21824871f2eb6b415bf"},"image":{"docker-manifest-digest":"sha256:2ca55d7e61913c434b267195cb08b09f4f320e1d7dc6e21824871f2eb6b415bf"},"type":"https://sigstore.dev/cosign/sign/v1"},"optional":{}}]

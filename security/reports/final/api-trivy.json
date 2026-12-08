@@ -1,0 +1,219 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.77.0"
+  },
+  "ReportID": "01a25331-d13c-75b3-bc6d-1c39ace0770f",
+  "CreatedAt": "2026-12-08T01:08:23.484375211Z",
+  "ArtifactID": "sha256:27791e35ac66ad2b6cbe3657e28e7f1ce96c62851b071c8b589e0292fde1930e",
+  "ArtifactName": "ghcr.io/facundo244/securenotes-api@sha256:86521fd92b10c8de87832a16a51cb4cb3101856fad6c4bef6b55a41402759371",
+  "ArtifactType": "container_image",
+  "Metadata": {
+    "Size": 13991424,
+    "ImageID": "sha256:22028276b28aacc9b027643918b8c971878f05fb500fb5b96f8064f653fb2035",
+    "DiffIDs": [
+      "sha256:f2777fcffe073c62825c285d1a0cb66ca95ec931e80ada19c0be871f3d5dc133"
+    ],
+    "RepoDigests": [
+      "ghcr.io/facundo244/securenotes-api@sha256:86521fd92b10c8de87832a16a51cb4cb3101856fad6c4bef6b55a41402759371"
+    ],
+    "Reference": "ghcr.io/facundo244/securenotes-api@sha256:86521fd92b10c8de87832a16a51cb4cb3101856fad6c4bef6b55a41402759371",
+    "ImageConfig": {
+      "architecture": "amd64",
+      "created": "2026-12-07T23:08:23.088672691Z",
+      "history": [
+        {
+          "created": "2026-12-07T23:08:23.088672691Z",
+          "created_by": "LABEL org.opencontainers.image.title=SecureNotes API",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-07T23:08:23.088672691Z",
+          "created_by": "LABEL org.opencontainers.image.description=Hardened SecureNotes REST API",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-07T23:08:23.088672691Z",
+          "created_by": "COPY /api /api # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-07T23:08:23.088672691Z",
+          "created_by": "USER 10001:10001",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-07T23:08:23.088672691Z",
+          "created_by": "EXPOSE map[8080/tcp:{}]",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-07T23:08:23.088672691Z",
+          "created_by": "ENTRYPOINT [\"/api\"]",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        }
+      ],
+      "os": "linux",
+      "rootfs": {
+        "type": "layers",
+        "diff_ids": [
+          "sha256:f2777fcffe073c62825c285d1a0cb66ca95ec931e80ada19c0be871f3d5dc133"
+        ]
+      },
+      "config": {
+        "Entrypoint": [
+          "/api"
+        ],
+        "Env": [
+          "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+        ],
+        "Labels": {
+          "org.opencontainers.image.description": "Hardened SecureNotes REST API",
+          "org.opencontainers.image.title": "SecureNotes API"
+        },
+        "User": "10001:10001",
+        "WorkingDir": "/",
+        "ExposedPorts": {
+          "8080/tcp": {}
+        }
+      }
+    },
+    "Layers": [
+      {
+        "Size": 13991424,
+        "Digest": "sha256:e0f033e5ef444059cf98a2eac45bb4a52a028f2936dc05f9b369daae0ac83a80",
+        "DiffID": "sha256:f2777fcffe073c62825c285d1a0cb66ca95ec931e80ada19c0be871f3d5dc133"
+      }
+    ]
+  },
+  "Results": [
+    {
+      "Target": "api",
+      "Class": "lang-pkgs",
+      "Type": "gobinary",
+      "Packages": [
+        {
+          "ID": "securenotes/api",
+          "Name": "securenotes/api",
+          "Identifier": {
+            "PURL": "pkg:golang/securenotes/api",
+            "UID": "6cdb22df28f6359b"
+          },
+          "Relationship": "root",
+          "DependsOn": [
+            "github.com/cespare/xxhash/v2@v2.3.0",
+            "github.com/redis/go-redis/v9@v9.24.1",
+            "go.uber.org/atomic@v1.12.0",
+            "golang.org/x/sys@v0.50.0",
+            "stdlib@v1.27.4"
+          ],
+          "Layer": {
+            "Digest": "sha256:e0f033e5ef444059cf98a2eac45bb4a52a028f2936dc05f9b369daae0ac83a80",
+            "DiffID": "sha256:f2777fcffe073c62825c285d1a0cb66ca95ec931e80ada19c0be871f3d5dc133"
+          },
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "stdlib@v1.27.4",
+          "Name": "stdlib",
+          "Identifier": {
+            "PURL": "pkg:golang/stdlib@v1.27.4",
+            "UID": "48d10d9b7fcad65b"
+          },
+          "Version": "v1.27.4",
+          "Relationship": "direct",
+          "Layer": {
+            "Digest": "sha256:e0f033e5ef444059cf98a2eac45bb4a52a028f2936dc05f9b369daae0ac83a80",
+            "DiffID": "sha256:f2777fcffe073c62825c285d1a0cb66ca95ec931e80ada19c0be871f3d5dc133"
+          },
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/cespare/xxhash/v2@v2.3.0",
+          "Name": "github.com/cespare/xxhash/v2",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/cespare/xxhash/v2@v2.3.0",
+            "UID": "a903e7b8e2212de3"
+          },
+          "Version": "v2.3.0",
+          "Layer": {
+            "Digest": "sha256:e0f033e5ef444059cf98a2eac45bb4a52a028f2936dc05f9b369daae0ac83a80",
+            "DiffID": "sha256:f2777fcffe073c62825c285d1a0cb66ca95ec931e80ada19c0be871f3d5dc133"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:50bf35e7153d4aab059626f3ba08338d786883b6cbea85fd05b3599cbd9416fb",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/redis/go-redis/v9@v9.24.1",
+          "Name": "github.com/redis/go-redis/v9",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/redis/go-redis/v9@v9.24.1",
+            "UID": "7458b401de877881"
+          },
+          "Version": "v9.24.1",
+          "Layer": {
+            "Digest": "sha256:e0f033e5ef444059cf98a2eac45bb4a52a028f2936dc05f9b369daae0ac83a80",
+            "DiffID": "sha256:f2777fcffe073c62825c285d1a0cb66ca95ec931e80ada19c0be871f3d5dc133"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:599f5ad503b69a42c52d8c90d483c5bd2e3106e0ae672f5e5ed231a69763fd9d",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "go.uber.org/atomic@v1.12.0",
+          "Name": "go.uber.org/atomic",
+          "Identifier": {
+            "PURL": "pkg:golang/go.uber.org/atomic@v1.12.0",
+            "UID": "f29be2eec4b963a7"
+          },
+          "Version": "v1.12.0",
+          "Layer": {
+            "Digest": "sha256:e0f033e5ef444059cf98a2eac45bb4a52a028f2936dc05f9b369daae0ac83a80",
+            "DiffID": "sha256:f2777fcffe073c62825c285d1a0cb66ca95ec931e80ada19c0be871f3d5dc133"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:06f7177452aebe25387d32ff7fe4b1750e6a257fc98b1f2902481d51c6f75ce1",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "golang.org/x/sys@v0.50.0",
+          "Name": "golang.org/x/sys",
+          "Identifier": {
+            "PURL": "pkg:golang/golang.org/x/sys@v0.50.0",
+            "UID": "39621b7f0f985059"
+          },
+          "Version": "v0.50.0",
+          "Layer": {
+            "Digest": "sha256:e0f033e5ef444059cf98a2eac45bb4a52a028f2936dc05f9b369daae0ac83a80",
+            "DiffID": "sha256:f2777fcffe073c62825c285d1a0cb66ca95ec931e80ada19c0be871f3d5dc133"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:7642991054c429a2ebd6c8e1b345a22aaa22f098f99c76d2dcd8e6c75528309b",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        }
+      ]
+    }
+  ]
+}
