@@ -1,0 +1,82 @@
+
+name: SecureNotes Image Signing
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sign-images:
+    name: Cosign Keyless Signing
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+
+      - name: Install Cosign
+        uses: sigstore/cosign-installer@ba7bc0a3fef59531c69a25acd34668d6d3fe6f22
+        with:
+          cosign-release: v3.1.6
+
+      - name: Verify Cosign version
+        run: cosign version
+
+      - name: Authenticate to GHCR
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io \
+            --username "$GITHUB_ACTOR" \
+            --password-stdin
+
+      - name: Sign and verify images
+        run: |
+          mkdir -p "$RUNNER_TEMP/signatures"
+
+          identity="https://github.com/Facundo244/SecureNotes/.github/workflows/sign-images.yml@refs/heads/main"
+
+          while IFS= read -r image; do
+            service="${image##*/securenotes-}"
+            service="${service%%@*}"
+
+            echo "Signing: $image"
+
+            cosign sign --yes "$image"
+
+            echo "Verifying: $image"
+
+            cosign verify \
+              --certificate-identity "$identity" \
+              --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+              --output json \
+              "$image" \
+              > "$RUNNER_TEMP/signatures/$service-verify.json"
+
+            echo "PASS: $service signed and verified"
+
+          done < security/images/image-digests.txt
+
+      - name: Upload signature evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: cosign-verification
+          path: ${{ runner.temp }}/signatures/
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Logout from GHCR
+        if: always()
+        run: docker logout ghcr.io

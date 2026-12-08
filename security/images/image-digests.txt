@@ -1,0 +1,3 @@
+ghcr.io/facundo244/securenotes-frontend@sha256:7376a5a994c16e580fe14c8912aabe794925815e6de2df79eb3b82690d3c5ae3
+ghcr.io/facundo244/securenotes-api@sha256:86521fd92b10c8de87832a16a51cb4cb3101856fad6c4bef6b55a41402759371
+ghcr.io/facundo244/securenotes-database@sha256:2ca55d7e61913c434b267195cb08b09f4f320e1d7dc6e21824871f2eb6b415bf
